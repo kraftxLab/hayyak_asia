@@ -5,16 +5,37 @@ import { Link } from '@/lib/i18n/navigation';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { clsx } from 'clsx';
 
 export function Header() {
   const t = useTranslations('navigation');
   const tA11y = useTranslations('accessibility');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Scroll detection for header color change
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    // Check initial scroll position
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-b border-gray-200 dark:border-gray-800">
+    <header
+      className={clsx(
+        'sticky top-0 z-40 w-full transition-all duration-300',
+        isScrolled
+          ? 'bg-white shadow-sm'
+          : 'bg-doha-cream'
+      )}
+    >
       {/* Skip links for accessibility */}
       <a
         href="#main-content"
@@ -31,31 +52,34 @@ export function Header() {
 
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+          {/* Logo - LEFT SIDE */}
           <Link
             href="/"
             className="flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-qatar-maroon rounded-lg"
           >
-            <Logo size="sm" />
+            <Logo size="sm" textColor="default" />
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation - CENTER */}
           <nav
             id="main-navigation"
-            className="hidden md:flex items-center gap-1"
+            className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2"
             aria-label="Main navigation"
           >
-            <NavLink href="/events">{t('events')}</NavLink>
-            <NavLink href="/venues">{t('venues')}</NavLink>
-            <NavLink href="/tickets">{t('tickets')}</NavLink>
-            <NavLink href="/transport">{t('transport')}</NavLink>
-            <NavLink href="/culture">{t('culture')}</NavLink>
+            <NavLink href="/events" isScrolled={isScrolled}>{t('events')}</NavLink>
+            <NavLink href="/venues" isScrolled={isScrolled}>{t('venues')}</NavLink>
+            <NavLink href="/tickets" isScrolled={isScrolled}>{t('tickets')}</NavLink>
+            <NavLink href="/transport" isScrolled={isScrolled}>{t('transport')}</NavLink>
+            <NavLink href="/culture" isScrolled={isScrolled}>{t('culture')}</NavLink>
           </nav>
 
           {/* Right side actions */}
-          <div className="flex items-center gap-2">
-            {/* Language selector */}
-            <div className="hidden sm:block">
+          <div className="flex items-center gap-3">
+            {/* Language selector with globe icon */}
+            <div className="hidden sm:flex items-center gap-2 text-gray-600">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+              </svg>
               <LanguageSelector variant="dropdown" />
             </div>
 
@@ -64,48 +88,18 @@ export function Header() {
               variant="ghost"
               size="icon"
               aria-label={tA11y('highContrast')}
-              className="hidden sm:flex hover:bg-qatar-maroon/10 hover:text-qatar-maroon"
+              className="hidden sm:flex text-gray-600 hover:text-qatar-maroon hover:bg-gray-100"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </Button>
-
-            {/* Profile/Sign in */}
-            <Link href="/profile">
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={t('profile')}
-                className="hover:bg-qatar-maroon/10 hover:text-qatar-maroon"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                  />
-                </svg>
-              </Button>
-            </Link>
 
             {/* Mobile menu button */}
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="md:hidden text-gray-600"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
@@ -138,36 +132,36 @@ export function Header() {
         {isMobileMenuOpen && (
           <nav
             id="mobile-menu"
-            className="md:hidden py-4 border-t border-gray-200 dark:border-gray-700 animate-fade-in"
+            className="md:hidden py-4 border-t border-gray-200 bg-white animate-fade-in"
             aria-label="Mobile navigation"
           >
             <div className="flex flex-col gap-1">
-              <MobileNavLink href="/events" onClick={() => setIsMobileMenuOpen(false)}>
+              <MobileNavLink href="/events" onClick={() => setIsMobileMenuOpen(false)} isScrolled={true}>
                 <span className="text-lg me-3">📅</span>
                 {t('events')}
               </MobileNavLink>
-              <MobileNavLink href="/venues" onClick={() => setIsMobileMenuOpen(false)}>
+              <MobileNavLink href="/venues" onClick={() => setIsMobileMenuOpen(false)} isScrolled={true}>
                 <span className="text-lg me-3">🏟️</span>
                 {t('venues')}
               </MobileNavLink>
-              <MobileNavLink href="/tickets" onClick={() => setIsMobileMenuOpen(false)}>
+              <MobileNavLink href="/tickets" onClick={() => setIsMobileMenuOpen(false)} isScrolled={true}>
                 <span className="text-lg me-3">🎫</span>
                 {t('tickets')}
               </MobileNavLink>
-              <MobileNavLink href="/transport" onClick={() => setIsMobileMenuOpen(false)}>
+              <MobileNavLink href="/transport" onClick={() => setIsMobileMenuOpen(false)} isScrolled={true}>
                 <span className="text-lg me-3">🚇</span>
                 {t('transport')}
               </MobileNavLink>
-              <MobileNavLink href="/culture" onClick={() => setIsMobileMenuOpen(false)}>
+              <MobileNavLink href="/culture" onClick={() => setIsMobileMenuOpen(false)} isScrolled={true}>
                 <span className="text-lg me-3">🌏</span>
                 {t('culture')}
               </MobileNavLink>
-              <MobileNavLink href="/emergency" onClick={() => setIsMobileMenuOpen(false)}>
+              <MobileNavLink href="/emergency" onClick={() => setIsMobileMenuOpen(false)} isScrolled={true}>
                 <span className="text-lg me-3">🚨</span>
                 {t('emergency')}
               </MobileNavLink>
             </div>
-            <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="mt-4 pt-4 border-t border-gray-200">
               <LanguageSelector variant="minimal" />
             </div>
           </nav>
@@ -177,17 +171,15 @@ export function Header() {
   );
 }
 
-// Navigation link component with Qatar styling
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+// Navigation link component - dark text on light background
+function NavLink({ href, children, isScrolled }: { href: string; children: React.ReactNode; isScrolled: boolean }) {
   return (
     <Link
       href={href}
       className={clsx(
-        'px-4 py-2 text-sm font-medium rounded-lg',
-        'text-gray-700 dark:text-gray-200',
-        'hover:bg-qatar-maroon/10 hover:text-qatar-maroon dark:hover:bg-qatar-gold/10 dark:hover:text-qatar-gold',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-qatar-maroon',
-        'transition-all duration-200'
+        'px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-300',
+        'text-gray-700 hover:text-qatar-maroon',
+        'focus:outline-none focus-visible:ring-2 focus-visible:ring-qatar-maroon'
       )}
     >
       {children}
@@ -200,22 +192,18 @@ function MobileNavLink({
   href,
   onClick,
   children,
+  isScrolled,
 }: {
   href: string;
   onClick: () => void;
   children: React.ReactNode;
+  isScrolled: boolean;
 }) {
   return (
     <Link
       href={href}
       onClick={onClick}
-      className={clsx(
-        'flex items-center px-4 py-3 text-base font-medium rounded-xl',
-        'text-gray-700 dark:text-gray-200',
-        'hover:bg-qatar-maroon/10 hover:text-qatar-maroon dark:hover:bg-qatar-gold/10 dark:hover:text-qatar-gold',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-qatar-maroon',
-        'transition-all duration-200'
-      )}
+      className="flex items-center px-4 py-3 text-base font-medium rounded-xl transition-all duration-200 text-gray-700 hover:bg-gray-100 hover:text-qatar-maroon focus:outline-none focus-visible:ring-2 focus-visible:ring-qatar-maroon"
     >
       {children}
     </Link>

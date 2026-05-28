@@ -12,12 +12,12 @@ const ACCESS_SECRET = 'doha2030_secret_access_2024_xK9mP';
 
 const intlMiddleware = createMiddleware(routing);
 
-const COMING_SOON_HTML = `<!DOCTYPE html>
+const BLOCKED_HTML = `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Doha 2030 - Coming Soon</title>
+  <title>Access Blocked</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -25,90 +25,57 @@ const COMING_SOON_HTML = `<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #F9F6F1;
+      background: #f0f0f0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: #333;
     }
-    .container {
+    .box {
+      background: #fff;
+      border: 2px solid #8D1B3D;
+      border-radius: 12px;
+      padding: 3rem 2.5rem;
+      max-width: 460px;
+      width: 90%;
       text-align: center;
-      padding: 2rem;
-      max-width: 600px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
     }
-    .logo-text {
+    .icon {
       font-size: 3rem;
-      font-weight: 300;
-      letter-spacing: 0.2em;
-      color: #8D1B3D;
-      margin-bottom: 0.25rem;
-    }
-    .subtitle {
-      font-size: 0.875rem;
-      letter-spacing: 0.15em;
-      color: #8B9A46;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-    }
-    .divider {
-      width: 80px;
-      height: 2px;
-      background: linear-gradient(90deg, #8B9A46, #C9A86C, #8D1B3D, #C75B4A);
-      margin: 0 auto 2rem;
-      border-radius: 2px;
+      margin-bottom: 1rem;
     }
     h1 {
-      font-size: 2rem;
-      font-weight: 400;
+      font-size: 1.5rem;
+      font-weight: 600;
       color: #8D1B3D;
       margin-bottom: 0.5rem;
     }
     .arabic {
-      font-size: 2rem;
-      font-weight: 400;
-      color: #C9A86C;
-      margin-bottom: 1.5rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #8D1B3D;
       direction: rtl;
+      margin-bottom: 1.25rem;
+    }
+    .line {
+      width: 60px;
+      height: 3px;
+      background: #8D1B3D;
+      margin: 0 auto 1.25rem;
+      border-radius: 2px;
     }
     p {
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: #666;
       line-height: 1.6;
-    }
-    .dots {
-      margin-top: 2rem;
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-    }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      animation: pulse 1.5s ease-in-out infinite;
-    }
-    .dot:nth-child(1) { background: #8B9A46; animation-delay: 0s; }
-    .dot:nth-child(2) { background: #C9A86C; animation-delay: 0.3s; }
-    .dot:nth-child(3) { background: #8D1B3D; animation-delay: 0.6s; }
-    .dot:nth-child(4) { background: #C75B4A; animation-delay: 0.9s; }
-    @keyframes pulse {
-      0%, 100% { opacity: 0.3; transform: scale(0.8); }
-      50% { opacity: 1; transform: scale(1.2); }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="logo-text">DOHA 2030</div>
-    <div class="subtitle">21st Asian Games</div>
-    <div class="divider"></div>
-    <h1>Coming Soon</h1>
-    <div class="arabic">قريباً</div>
-    <p>We're working on something amazing. Stay tuned!</p>
-    <div class="dots">
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
-    </div>
+  <div class="box">
+    <div class="icon">&#128274;</div>
+    <h1>Access Blocked</h1>
+    <div class="arabic">تم حظر الوصول</div>
+    <div class="line"></div>
+    <p>This website is currently restricted.<br>Unauthorized access is not permitted.</p>
   </div>
 </body>
 </html>`;
@@ -144,7 +111,7 @@ export default function middleware(request: NextRequest) {
   }
 
   // Not authorized - show Coming Soon page
-  return new NextResponse(COMING_SOON_HTML, {
+  return new NextResponse(BLOCKED_HTML, {
     status: 503,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',

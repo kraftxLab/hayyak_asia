@@ -43,7 +43,7 @@ export default function EventsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
+      {/* Header - Qatar Maroon */}
       <div className="bg-gradient-to-r from-qatar-maroon to-qatar-maroon-dark text-white py-12">
         <div className="container mx-auto px-4">
           <h1 className="text-3xl md:text-4xl font-bold mb-2">{t('title')}</h1>
@@ -152,7 +152,7 @@ function EventCard({
   return (
     <Link href={`/events/${event.id}`}>
       <Card className="h-full overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
-        {/* Image/Icon Area */}
+        {/* Image/Icon Area - Qatar Maroon gradient */}
         <div className="relative aspect-[4/3] bg-gradient-to-br from-qatar-maroon via-qatar-maroon to-qatar-maroon-dark overflow-hidden">
           <div className="absolute inset-0 flex items-center justify-center">
             <span className="text-6xl group-hover:scale-110 transition-transform duration-300">

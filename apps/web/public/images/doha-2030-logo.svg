@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="none">
+  <!-- Green shape with checkered pattern -->
+  <defs>
+    <pattern id="checkerPattern" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#8B9A46"/>
+      <rect x="4" y="0" width="4" height="4" fill="#A4B55A"/>
+      <rect x="0" y="4" width="4" height="4" fill="#A4B55A"/>
+      <rect x="4" y="4" width="4" height="4" fill="#8B9A46"/>
+    </pattern>
+
+    <!-- Dotted pattern for tan shape -->
+    <pattern id="dotPattern" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#C9A86C"/>
+      <circle cx="3" cy="3" r="1.2" fill="#E8D4B0"/>
+    </pattern>
+
+    <!-- Striped pattern for maroon shape -->
+    <pattern id="stripePattern" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="2" height="4" fill="#8D1B3D"/>
+      <rect x="2" width="2" height="4" fill="#A62050"/>
+    </pattern>
+
+    <!-- Islamic geometric pattern for coral shape -->
+    <pattern id="geometricPattern" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#C75B4A"/>
+      <path d="M6 0L12 6L6 12L0 6Z" fill="none" stroke="#E88A7D" stroke-width="0.8"/>
+      <path d="M6 2L10 6L6 10L2 6Z" fill="none" stroke="#E88A7D" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Green checkered shape (top left) -->
+  <ellipse cx="65" cy="55" rx="40" ry="45" fill="url(#checkerPattern)" transform="rotate(-15 65 55)"/>
+
+  <!-- Tan dotted shape (bottom left) -->
+  <ellipse cx="75" cy="90" rx="35" ry="40" fill="url(#dotPattern)" transform="rotate(10 75 90)"/>
+
+  <!-- Maroon striped shape (top right) -->
+  <ellipse cx="125" cy="50" rx="38" ry="42" fill="url(#stripePattern)" transform="rotate(20 125 50)"/>
+
+  <!-- Coral geometric shape (bottom right) -->
+  <ellipse cx="130" cy="95" rx="42" ry="38" fill="url(#geometricPattern)" transform="rotate(-5 130 95)"/>
+</svg>

@@ -13,7 +13,7 @@ export default function VenuesPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
+      {/* Header - Qatar Maroon */}
       <div className="bg-gradient-to-r from-qatar-maroon to-qatar-maroon-dark text-white py-12">
         <div className="container mx-auto px-4">
           <h1 className="text-3xl md:text-4xl font-bold mb-2">{t('title')}</h1>

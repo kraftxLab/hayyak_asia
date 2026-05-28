@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <!-- Sun emblem - red starburst -->
+  <g transform="translate(20, 20)">
+    <!-- Outer rays -->
+    <g fill="#C4321D">
+      <!-- 16 pointed star rays -->
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(0)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(22.5)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(45)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(67.5)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(90)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(112.5)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(135)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(157.5)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(180)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(202.5)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(225)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(247.5)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(270)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(292.5)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(315)"/>
+      <polygon points="0,-18 2,-6 0,-4 -2,-6" transform="rotate(337.5)"/>
+    </g>
+    <!-- Center circle -->
+    <circle cx="0" cy="0" r="5" fill="#C4321D"/>
+    <!-- Inner circle (hole) -->
+    <circle cx="0" cy="0" r="2" fill="white"/>
+  </g>
+</svg>

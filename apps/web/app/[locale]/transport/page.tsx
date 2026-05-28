@@ -36,11 +36,11 @@ function TransportPageContent() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white py-12">
+      {/* Header - Dark gray instead of green */}
+      <div className="bg-gradient-to-r from-gray-700 to-gray-800 text-white py-12">
         <div className="container mx-auto px-4">
           <h1 className="text-3xl md:text-4xl font-bold mb-2">{t('title')}</h1>
-          <p className="text-white/80">{t('subtitle')}</p>
+          <p className="text-gray-300">{t('subtitle')}</p>
         </div>
       </div>
 
@@ -52,11 +52,11 @@ function TransportPageContent() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <Input
                 placeholder="From: Your location"
-                leftElement={<span className="text-green-500">📍</span>}
+                leftElement={<span className="text-qatar-maroon">📍</span>}
               />
               <Input
                 placeholder="To: Select venue"
-                leftElement={<span className="text-red-500">📍</span>}
+                leftElement={<span className="text-qatar-maroon">📍</span>}
               />
             </div>
             <Button variant="primary" fullWidth>
@@ -134,22 +134,22 @@ function TransportPageContent() {
               </CardBody>
             </Card>
 
-            {/* Eco Impact */}
-            <Card className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border-green-200 dark:border-green-800">
+            {/* Eco Impact - Dark gray instead of green */}
+            <Card className="bg-gradient-to-br from-gray-700 to-gray-800 border-gray-600">
               <CardHeader
                 title={
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2 text-white">
                     🌱 {t('eco.title')}
                   </span>
                 }
               />
               <CardBody>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                <p className="text-sm text-gray-300 mb-4">
                   {t('eco.description')}
                 </p>
-                <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
-                  <p className="text-3xl font-bold text-green-600 mb-1">2.5 kg</p>
-                  <p className="text-sm text-gray-500">CO₂ saved this week</p>
+                <div className="bg-white/10 backdrop-blur rounded-lg p-4 text-center">
+                  <p className="text-3xl font-bold text-green-400 mb-1">2.5 kg</p>
+                  <p className="text-sm text-gray-300">CO₂ saved this week</p>
                 </div>
               </CardBody>
             </Card>

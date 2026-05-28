@@ -80,7 +80,7 @@ export const useCartStore = create<CartStore>()(
       },
     }),
     {
-      name: 'hayyak-cart',
+      name: 'doha2030-cart',
     }
   )
 );

@@ -2,11 +2,11 @@ import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
 import { Button } from '@/components/ui/Button';
-import { Card, CardHeader, CardBody } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
-import { Logo } from '@/components/ui/Logo';
 import { FloatingEmergencyButton } from '@/components/features/FloatingEmergencyButton';
+import Image from 'next/image';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -26,273 +26,302 @@ function HomePageContent() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Hero Section - Stunning Qatar-themed */}
-      <section className="relative overflow-hidden">
-        {/* Animated gradient background */}
-        <div className="absolute inset-0 bg-gradient-qatar" />
+      {/* Hero Section - Doha 2030 Branding */}
+      <section className="relative overflow-hidden hero-pattern">
+        {/* Light cream background */}
+        <div className="absolute inset-0 bg-doha-cream" />
 
-        {/* Decorative patterns */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 start-0 w-96 h-96 bg-white/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-          <div className="absolute bottom-0 end-0 w-96 h-96 bg-qatar-gold/30 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
-          <div className="absolute top-1/2 start-1/2 w-64 h-64 bg-white/10 rounded-full blur-2xl -translate-x-1/2 -translate-y-1/2" />
-        </div>
+        {/* Geometric colored lines in background */}
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+          {/* Green line */}
+          <line x1="50" y1="100" x2="400" y2="250" stroke="#8B9A46" strokeWidth="2" opacity="0.4" />
+          <line x1="400" y1="250" x2="200" y2="500" stroke="#8B9A46" strokeWidth="2" opacity="0.4" />
+          {/* Maroon line */}
+          <line x1="800" y1="50" x2="1100" y2="300" stroke="#8D1B3D" strokeWidth="2" opacity="0.4" />
+          <line x1="1100" y1="300" x2="950" y2="600" stroke="#8D1B3D" strokeWidth="2" opacity="0.4" />
+          {/* Orange/coral line */}
+          <line x1="100" y1="600" x2="500" y2="450" stroke="#C75B4A" strokeWidth="2" opacity="0.4" />
+          <line x1="900" y1="700" x2="1150" y2="500" stroke="#C75B4A" strokeWidth="2" opacity="0.4" />
+        </svg>
 
-        {/* Qatar serrated pattern on side */}
-        <div className="absolute start-0 top-0 bottom-0 w-8 md:w-16 overflow-hidden opacity-20">
-          <svg className="h-full w-full" preserveAspectRatio="none" viewBox="0 0 40 800">
-            <path
-              d="M0,0 L40,30 L0,60 L40,90 L0,120 L40,150 L0,180 L40,210 L0,240 L40,270 L0,300 L40,330 L0,360 L40,390 L0,420 L40,450 L0,480 L40,510 L0,540 L40,570 L0,600 L40,630 L0,660 L40,690 L0,720 L40,750 L0,780 L40,810 L0,840"
-              fill="white"
-              stroke="none"
-            />
-          </svg>
-        </div>
-
-        <div className="relative container mx-auto px-4 py-20 md:py-32">
+        <div className="relative container mx-auto px-4 py-16 md:py-24">
           <div className="max-w-4xl mx-auto text-center">
-            {/* Countdown or Logo badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white/90 text-sm mb-8 animate-fade-in-down">
-              <span className="w-2 h-2 bg-qatar-gold rounded-full animate-pulse" />
-              <span>The 2030 Asian Games</span>
-              <span className="text-qatar-gold font-semibold">Coming Soon</span>
+            {/* Doha 2030 Cloud Logo */}
+            <div className="mb-8 animate-fade-in-down">
+              <Image
+                src="/images/doha-2030-logo.svg"
+                alt="Doha 2030"
+                width={200}
+                height={160}
+                className="mx-auto"
+                priority
+              />
             </div>
 
-            {/* Main heading with gradient */}
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animate-fade-in-up">
-              <span className="text-white drop-shadow-lg">
-                {t('welcome')}
-              </span>
+            {/* Main heading - DOHA 2030 */}
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-[0.15em] text-gray-800 mb-2 animate-fade-in-up">
+              DOHA 2030
             </h1>
 
-            {/* Location with gold accent */}
-            <div className="flex items-center justify-center gap-3 mb-4 animate-fade-in">
-              <div className="h-px w-12 bg-gradient-to-r from-transparent to-qatar-gold" />
-              <p className="text-2xl md:text-3xl font-light text-qatar-gold">
-                {t('location')}
-              </p>
-              <div className="h-px w-12 bg-gradient-to-l from-transparent to-qatar-gold" />
-            </div>
-
-            <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto animate-fade-in">
-              {t('tagline')}
+            {/* Subtitle */}
+            <p className="text-lg md:text-xl tracking-[0.2em] text-gray-600 mb-2 animate-fade-in">
+              21<sup>ST</sup> ASIAN GAMES
             </p>
 
-            {/* Search bar with glass effect */}
-            <div className="max-w-2xl mx-auto mb-10 animate-fade-in-up">
-              <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-qatar-gold/50 via-white/30 to-qatar-gold/50 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-500" />
-                <div className="relative">
-                  <Input
-                    type="search"
-                    placeholder={tCommon('searchPlaceholder')}
-                    size="lg"
-                    className="bg-white/10 backdrop-blur-md border-white/20 text-white placeholder:text-white/50 focus:bg-white/20 focus:border-qatar-gold/50 rounded-xl h-14 ps-14 text-lg"
-                    aria-label={tCommon('search')}
-                  />
-                  <div className="absolute start-5 top-1/2 -translate-y-1/2">
-                    <svg className="w-5 h-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                  </div>
+            {/* Tagline */}
+            <p className="text-sm tracking-[0.15em] text-gray-500 uppercase mb-6 animate-fade-in">
+              CANDIDATE CITY
+            </p>
+
+            {/* Sun emblem */}
+            <div className="mb-8 animate-fade-in">
+              <Image
+                src="/images/doha-sun.svg"
+                alt=""
+                width={40}
+                height={40}
+                className="mx-auto"
+              />
+            </div>
+
+            <p className="text-base md:text-lg text-gray-600 mb-10 max-w-2xl mx-auto animate-fade-in">
+              Experience Asia&apos;s biggest sporting event. Discover events, book tickets, and explore venues all in one place.
+            </p>
+
+            {/* Search bar - Updated for light background */}
+            <div className="max-w-xl mx-auto mb-8 animate-fade-in-up">
+              <div className="relative flex items-center bg-white shadow-lg rounded-full border border-gray-200 overflow-hidden">
+                <div className="absolute start-4">
+                  <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
                 </div>
+                <input
+                  type="search"
+                  placeholder="Search events, venues, sports..."
+                  className="flex-1 py-4 ps-12 pe-4 text-gray-800 placeholder:text-gray-400 focus:outline-none bg-transparent"
+                  aria-label={tCommon('search')}
+                />
+                <button className="px-6 py-2 me-2 bg-qatar-maroon hover:bg-qatar-maroon-dark text-white font-medium rounded-full transition-colors">
+                  Search
+                </button>
               </div>
             </div>
 
-            {/* Quick access buttons with hover effects */}
-            <div className="flex flex-wrap justify-center gap-4 animate-fade-in-up">
-              <QuickAccessButton href="/events" icon={<EventsIcon />} primary>
-                {t('quickAccess.events')}
-              </QuickAccessButton>
-              <QuickAccessButton href="/venues" icon={<VenuesIcon />}>
-                {t('quickAccess.venues')}
-              </QuickAccessButton>
-              <QuickAccessButton href="/tickets" icon={<TicketsIcon />}>
-                {t('quickAccess.tickets')}
-              </QuickAccessButton>
-              <QuickAccessButton href="/transport" icon={<TransportIcon />}>
-                {t('quickAccess.transport')}
-              </QuickAccessButton>
+            {/* Quick access buttons - Updated colors */}
+            <div className="flex flex-wrap justify-center gap-3 animate-fade-in-up relative z-10 pb-16">
+              <QuickNavPill href="/events" icon={<EventsIcon />} primary>
+                Events
+              </QuickNavPill>
+              <QuickNavPill href="/venues" icon={<VenuesIcon />}>
+                Venues
+              </QuickNavPill>
+              <QuickNavPill href="/tickets" icon={<TicketsIcon />}>
+                Tickets
+              </QuickNavPill>
+              <QuickNavPill href="/transport" icon={<TransportIcon />}>
+                Transport
+              </QuickNavPill>
             </div>
           </div>
         </div>
 
         {/* Wave separator */}
-        <div className="absolute bottom-0 left-0 right-0">
+        <div className="absolute bottom-0 left-0 right-0 pointer-events-none">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
             <path
-              d="M0 120L48 110C96 100 192 80 288 75C384 70 480 80 576 85C672 90 768 90 864 85C960 80 1056 70 1152 70C1248 70 1344 80 1392 85L1440 90V120H1392C1344 120 1248 120 1152 120C1056 120 960 120 864 120C768 120 672 120 576 120C480 120 384 120 288 120C192 120 96 120 48 120H0Z"
-              className="fill-gray-50 dark:fill-gray-900"
+              d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"
+              className="fill-white"
             />
           </svg>
         </div>
       </section>
 
-      {/* Live Ticker - Enhanced */}
-      <section className="bg-gray-900 text-white py-4 overflow-hidden relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-qatar-maroon-dark/50 via-transparent to-qatar-maroon-dark/50" />
-        <div className="container mx-auto px-4 relative">
+      {/* Live Ticker - Dark gray */}
+      <section className="bg-gray-800 text-white py-4 overflow-hidden">
+        <div className="container mx-auto px-4">
           <div className="flex items-center gap-4">
-            <Badge className="shrink-0 bg-red-500 text-white animate-pulse px-3 py-1">
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-white rounded-full" />
-                {tCommon('live')}
-              </span>
+            <Badge className="shrink-0 bg-red-500 text-white px-3 py-1 flex items-center gap-2">
+              <span className="w-2 h-2 bg-white rounded-full animate-pulse" />
+              LIVE
             </Badge>
             <div className="flex-1 overflow-hidden">
-              <p className="whitespace-nowrap text-gray-300">
-                {t('liveTicker.noLiveEvents')} • Check back during the games for live updates
+              <p className="text-gray-300 text-sm">
+                No live events at the moment • Check back during the games for live updates
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Recommendations Section - Enhanced cards */}
-      <section className="py-16 bg-gray-50 dark:bg-gray-900">
+      {/* Recommendations Section - White background, Maroon cards */}
+      <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                {t('recommendations.title')}
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">
+                Recommended for You
               </h2>
-              <p className="text-gray-500 dark:text-gray-400">Personalized picks just for you</p>
+              <p className="text-gray-500">Personalized picks just for you</p>
             </div>
             <Link
               href="/events"
-              className="hidden md:inline-flex items-center gap-2 text-qatar-maroon dark:text-qatar-gold hover:gap-3 font-semibold transition-all"
+              className="hidden md:inline-flex items-center gap-2 text-qatar-maroon hover:gap-3 font-medium transition-all"
             >
-              {tCommon('viewAll')}
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              View all
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
           </div>
 
-          {/* Event cards with stunning styling */}
+          {/* Event cards - Maroon background */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[1, 2, 3, 4].map((i) => (
-              <EventCard key={i} index={i} />
-            ))}
-          </div>
-
-          <div className="mt-8 text-center md:hidden">
-            <Link
-              href="/events"
-              className="inline-flex items-center gap-2 text-qatar-maroon dark:text-qatar-gold font-semibold"
-            >
-              {tCommon('viewAll')}
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </Link>
+            <MaroonEventCard
+              emoji="⚽"
+              name="Football Finals"
+              venue="Lusail Stadium"
+              date="Tomorrow, 14:00"
+              price="150"
+              badge="Final"
+              badgeColor="bg-qatar-gold text-qatar-maroon-dark"
+            />
+            <MaroonEventCard
+              emoji="🏊"
+              name="Swimming 100m"
+              venue="Aquatics Centre"
+              date="Tomorrow, 16:00"
+              price="80"
+              badge="Medal Event"
+              badgeColor="bg-amber-400 text-amber-900"
+            />
+            <MaroonEventCard
+              emoji="🏸"
+              name="Badminton Mixed"
+              venue="Indoor Arena"
+              date="Tomorrow, 18:00"
+              price="50"
+              badge="Semi-Final"
+              badgeColor="bg-gray-200 text-gray-700"
+            />
+            <MaroonEventCard
+              emoji="🏃"
+              name="Marathon"
+              venue="Doha Corniche"
+              date="Sunday, 06:00"
+              price="30"
+              badge="Popular"
+              badgeColor="bg-green-100 text-green-700"
+            />
           </div>
         </div>
       </section>
 
-      {/* Quick Access Grid - Premium cards */}
-      <section className="py-16 bg-white dark:bg-gray-800">
+      {/* Explore the Games - Colorful cards grid */}
+      <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2 text-center">
-            Explore the Games
-          </h2>
-          <p className="text-gray-500 dark:text-gray-400 text-center mb-10">
-            Everything you need at your fingertips
-          </p>
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+              Explore the Games
+            </h2>
+            <p className="text-gray-500 max-w-xl mx-auto">
+              Everything you need at your fingertips. Discover all the features designed to enhance your Asian Games experience.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-            <QuickAccessCard
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {/* Pink - Discover Asia */}
+            <ColorfulCard
               href="/culture"
-              icon={<CultureIcon />}
-              title={t('culturalExplorer.title')}
-              description={t('culturalExplorer.subtitle')}
-              gradient="from-purple-500 to-indigo-600"
+              icon={<GlobeIcon />}
+              title="Discover Asia"
+              description="Explore cultures from across the continent"
+              gradient="from-pink-500 to-rose-600"
             />
-            <QuickAccessCard
+            {/* Red - Emergency */}
+            <ColorfulCard
               href="/emergency"
-              icon={<EmergencyIcon />}
-              title={tNav('emergency')}
-              description="Get help quickly"
-              gradient="from-red-500 to-rose-600"
+              icon={<PhoneIcon />}
+              title="Emergency"
+              description="Get help quickly when you need it"
+              gradient="from-red-500 to-red-700"
             />
-            <QuickAccessCard
+            {/* Green - Green Transport */}
+            <ColorfulCard
               href="/transport"
-              icon={<TransportIcon />}
-              title={t('ecoTransport.title')}
-              description="Green transport options"
-              gradient="from-emerald-500 to-teal-600"
+              icon={<BusIcon />}
+              title="Green Transport"
+              description="Sustainable travel options"
+              gradient="from-green-500 to-green-700"
             />
-            <QuickAccessCard
+            {/* Blue - Seat Guide */}
+            <ColorfulCard
               href="/venues"
-              icon={<SeatIcon />}
+              icon={<MapPinIcon />}
               title="Seat Guide"
-              description="Find your perfect seat"
-              gradient="from-blue-500 to-cyan-600"
+              description="Find your perfect seat view"
+              gradient="from-indigo-500 to-indigo-700"
             />
-            <QuickAccessCard
+            {/* Teal - Sustainability */}
+            <ColorfulCard
               href="/sustainability"
-              icon={<SustainabilityIcon />}
+              icon={<LeafIcon />}
               title="Sustainability"
-              description="Eco initiatives"
-              gradient="from-green-500 to-emerald-600"
+              description="Eco-friendly initiatives"
+              gradient="from-teal-500 to-teal-700"
             />
-            <QuickAccessCard
+            {/* Orange - My Schedule */}
+            <ColorfulCard
               href="/tickets"
-              icon={<ScheduleIcon />}
+              icon={<CalendarIcon />}
               title="My Schedule"
-              description="Your events"
-              gradient="from-qatar-maroon to-qatar-maroon-light"
+              description="Your personalized events"
+              gradient="from-orange-400 to-orange-600"
             />
           </div>
         </div>
       </section>
 
-      {/* Cultural Explorer Preview - Stunning gradient */}
-      <section className="py-16 relative overflow-hidden">
-        {/* Background with mesh gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-600 via-indigo-600 to-purple-800" />
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-0 end-0 w-96 h-96 bg-pink-500 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 start-0 w-96 h-96 bg-blue-500 rounded-full blur-3xl" />
-        </div>
-
-        <div className="container mx-auto px-4 relative">
+      {/* Discover Asia - Dark gray background (NOT black) */}
+      <section className="py-16 bg-gray-800">
+        <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">{t('culturalExplorer.title')}</h2>
-              <p className="text-white/70 text-lg">{t('culturalExplorer.subtitle')}</p>
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-1">Discover Asia</h2>
+              <p className="text-gray-400">Explore cultures from across the continent</p>
             </div>
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-2 border-white text-white hover:bg-white hover:text-purple-600 transition-all duration-300"
-            >
-              {t('culturalExplorer.explore')}
-            </Button>
+            <Link href="/culture">
+              <Button className="bg-qatar-maroon hover:bg-qatar-maroon-dark text-white px-6">
+                Explore All
+                <svg className="w-4 h-4 ms-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Button>
+            </Link>
           </div>
 
-          {/* Country flags carousel with glass cards */}
+          {/* Country cards - horizontal scroll */}
           <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide -mx-4 px-4">
             {[
-              { flag: '🇯🇵', name: 'Japan' },
-              { flag: '🇰🇷', name: 'Korea' },
-              { flag: '🇨🇳', name: 'China' },
-              { flag: '🇮🇳', name: 'India' },
-              { flag: '🇹🇭', name: 'Thailand' },
-              { flag: '🇶🇦', name: 'Qatar' },
-              { flag: '🇸🇦', name: 'Saudi Arabia' },
-              { flag: '🇮🇩', name: 'Indonesia' },
-              { flag: '🇻🇳', name: 'Vietnam' },
-              { flag: '🇵🇭', name: 'Philippines' },
+              { code: 'JP', name: 'Japan' },
+              { code: 'KR', name: 'Korea' },
+              { code: 'CN', name: 'China' },
+              { code: 'IN', name: 'India' },
+              { code: 'TH', name: 'Thailand' },
+              { code: 'QA', name: 'Qatar' },
+              { code: 'SA', name: 'Saudi Arabia' },
+              { code: 'ID', name: 'Indonesia' },
+              { code: 'VN', name: 'Vietnam' },
+              { code: 'PH', name: 'Philippines' },
             ].map((country, i) => (
               <Link
                 key={i}
                 href="/culture"
                 className="shrink-0 group"
               >
-                <div className="w-24 h-28 bg-white/10 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center hover:bg-white/20 hover:scale-105 cursor-pointer transition-all duration-300 border border-white/10">
-                  <span className="text-4xl mb-2 group-hover:scale-110 transition-transform">{country.flag}</span>
-                  <span className="text-white/80 text-xs font-medium">{country.name}</span>
+                <div className="w-28 h-32 bg-white rounded-2xl flex flex-col items-center justify-center hover:shadow-lg hover:scale-105 cursor-pointer transition-all duration-300 border border-gray-200">
+                  <span className="text-2xl font-bold text-gray-800 mb-1">{country.code}</span>
+                  <span className="text-gray-500 text-sm">{country.name}</span>
                 </div>
               </Link>
             ))}
@@ -300,62 +329,58 @@ function HomePageContent() {
         </div>
       </section>
 
-      {/* Eco Transport Widget - Enhanced */}
-      <section className="py-16 bg-gray-50 dark:bg-gray-900">
+      {/* Eco-Friendly Transport - Light mint/green background */}
+      <section className="py-16 bg-green-50">
         <div className="container mx-auto px-4">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 p-8 md:p-12">
-            {/* Decorative elements */}
-            <div className="absolute top-0 end-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 start-0 w-48 h-48 bg-teal-400/20 rounded-full blur-2xl translate-y-1/2 -translate-x-1/2" />
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            {/* Left side - Text content */}
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 border border-green-300 text-green-700 rounded-full text-sm mb-4">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+                Eco-Friendly Transport
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+                Green Ways to Get Around
+              </h2>
+              <p className="text-gray-600 mb-6">
+                Choose sustainable transport options and help us make the 2030 Asian Games the greenest ever. Track your carbon savings in real-time.
+              </p>
 
-            <div className="relative">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
+              {/* Carbon saved card */}
+              <div className="inline-flex items-center gap-3 px-5 py-3 bg-white rounded-xl shadow-sm border border-green-100">
+                <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                  <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  </svg>
+                </div>
                 <div>
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="text-4xl">🌱</span>
-                    <h2 className="text-2xl md:text-3xl font-bold text-white">
-                      {t('ecoTransport.title')}
-                    </h2>
-                  </div>
-                  <p className="text-white/80">Choose green, travel clean</p>
-                </div>
-                <div className="flex items-center gap-3 px-5 py-3 bg-white/20 backdrop-blur-sm rounded-xl">
-                  <span className="text-2xl">🌳</span>
-                  <div>
-                    <p className="text-white/70 text-sm">Carbon saved today</p>
-                    <p className="text-white font-bold text-xl">2.5 kg CO₂</p>
-                  </div>
+                  <p className="text-gray-500 text-sm">Carbon saved today</p>
+                  <p className="text-green-600 font-bold text-lg">2.5 kg CO<sub>2</sub></p>
                 </div>
               </div>
+            </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <TransportOption icon="🚇" label={t('ecoTransport.metro')} time="3 min" eco="A+" />
-                <TransportOption icon="🚌" label={t('ecoTransport.bus')} time="8 min" eco="A" />
-                <TransportOption icon="🚲" label={t('ecoTransport.bike')} time="15 min" eco="A+" />
-                <TransportOption icon="🚶" label="Walk" time="25 min" eco="A+" />
-              </div>
+            {/* Right side - Transport options */}
+            <div className="space-y-3">
+              <TransportCard icon="🚇" label="Metro" time="3 min" eco="A+" color="green" />
+              <TransportCard icon="🚌" label="Bus" time="8 min" eco="A" color="green" />
+              <TransportCard icon="🚲" label="Bike" time="15 min" eco="A+" color="green" />
+              <TransportCard icon="🚶" label="Walk" time="25 min" eco="A+" color="yellow" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-white dark:bg-gray-800">
+      {/* Stats Section - Qatar Maroon background */}
+      <section className="py-16 bg-gradient-to-br from-qatar-maroon to-qatar-maroon-dark">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { number: '45', label: 'Sports', suffix: '+' },
-              { number: '12', label: 'Venues', suffix: '' },
-              { number: '46', label: 'Countries', suffix: '' },
-              { number: '10K', label: 'Athletes', suffix: '+' },
-            ].map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-qatar-maroon to-qatar-maroon-light bg-clip-text text-transparent mb-2">
-                  {stat.number}{stat.suffix}
-                </div>
-                <div className="text-gray-500 dark:text-gray-400 font-medium">{stat.label}</div>
-              </div>
-            ))}
+            <StatItem icon={<TrophyIcon />} number="45" suffix="+" label="Sports" gold />
+            <StatItem icon={<BuildingIcon />} number="12" label="Venues" />
+            <StatItem icon={<GlobeIcon />} number="46" label="Countries" />
+            <StatItem icon={<UsersIcon />} number="1000" suffix="+" label="Athletes" gold />
           </div>
         </div>
       </section>
@@ -366,9 +391,8 @@ function HomePageContent() {
   );
 }
 
-// Enhanced Helper Components
-
-function QuickAccessButton({
+// Quick nav pill button for hero section
+function QuickNavPill({
   href,
   icon,
   children,
@@ -383,11 +407,10 @@ function QuickAccessButton({
     <Link
       href={href}
       className={`
-        inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300
-        focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-qatar-maroon
+        inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-medium transition-all duration-300
         ${primary
-          ? 'bg-qatar-gold text-qatar-maroon-dark hover:bg-qatar-gold-light hover:shadow-lg hover:shadow-qatar-gold/30 hover:-translate-y-0.5'
-          : 'bg-white/10 backdrop-blur-sm text-white border border-white/20 hover:bg-white/20 hover:border-white/40'
+          ? 'bg-qatar-maroon text-white hover:bg-qatar-maroon-dark'
+          : 'bg-white text-gray-700 border border-gray-200 shadow-sm hover:shadow-md hover:border-gray-300'
         }
       `}
     >
@@ -397,59 +420,58 @@ function QuickAccessButton({
   );
 }
 
-function EventCard({ index }: { index: number }) {
-  const events = [
-    { sport: '⚽', name: 'Football Finals', venue: 'Lusail Stadium', price: '150', badge: 'Final', badgeColor: 'bg-qatar-gold text-qatar-maroon-dark' },
-    { sport: '🏊', name: 'Swimming 100m', venue: 'Aquatics Centre', price: '80', badge: 'Medal Event', badgeColor: 'bg-amber-500 text-white' },
-    { sport: '🏸', name: 'Badminton Mixed', venue: 'Indoor Arena', price: '50', badge: 'Semi-Final', badgeColor: 'bg-blue-500 text-white' },
-    { sport: '🏃', name: 'Marathon', venue: 'Doha Corniche', price: '30', badge: 'Popular', badgeColor: 'bg-green-500 text-white' },
-  ];
-
-  const event = events[index - 1];
-
+// Maroon event card component
+function MaroonEventCard({
+  emoji,
+  name,
+  venue,
+  date,
+  price,
+  badge,
+  badgeColor,
+}: {
+  emoji: string;
+  name: string;
+  venue: string;
+  date: string;
+  price: string;
+  badge: string;
+  badgeColor: string;
+}) {
   return (
     <Link href="/events" className="group">
-      <Card className="overflow-hidden border-0 shadow-card hover:shadow-card-hover transition-all duration-500 hover:-translate-y-2 bg-white dark:bg-gray-800">
-        {/* Image area with gradient overlay */}
-        <div className="relative aspect-[4/3] bg-gradient-to-br from-qatar-maroon to-qatar-maroon-dark overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-6xl group-hover:scale-110 transition-transform duration-500">{event.sport}</span>
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-          {/* Badge */}
-          <div className="absolute top-3 end-3">
-            <span className={`px-3 py-1 rounded-full text-xs font-bold ${event.badgeColor}`}>
-              {event.badge}
+      <Card className="overflow-hidden border-0 bg-gradient-to-br from-qatar-maroon to-qatar-maroon-dark hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+        <div className="p-5">
+          {/* Header with emoji and badge */}
+          <div className="flex items-start justify-between mb-4">
+            <span className="text-4xl">{emoji}</span>
+            <span className={`px-3 py-1 rounded-full text-xs font-semibold ${badgeColor}`}>
+              {badge}
             </span>
           </div>
 
-          {/* Event info overlay */}
-          <div className="absolute bottom-0 inset-x-0 p-4">
-            <h3 className="font-bold text-white text-lg mb-1 group-hover:text-qatar-gold transition-colors">
-              {event.name}
-            </h3>
-            <p className="text-white/80 text-sm flex items-center gap-1">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              </svg>
-              {event.venue}
-            </p>
-          </div>
-        </div>
+          {/* Event name */}
+          <h3 className="font-bold text-white text-lg mb-3">{name}</h3>
 
-        {/* Card footer */}
-        <div className="p-4 flex items-center justify-between">
-          <div>
-            <p className="text-gray-500 dark:text-gray-400 text-sm">Tomorrow, 14:00</p>
-            <p className="text-qatar-maroon dark:text-qatar-gold font-bold text-lg">
-              From {event.price} QAR
-            </p>
-          </div>
-          <div className="w-10 h-10 rounded-full bg-qatar-maroon/10 dark:bg-qatar-gold/10 flex items-center justify-center group-hover:bg-qatar-maroon group-hover:text-white dark:group-hover:bg-qatar-gold dark:group-hover:text-qatar-maroon-dark transition-all">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          {/* Venue */}
+          <div className="flex items-center gap-2 text-white/70 text-sm mb-1">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
             </svg>
+            {venue}
+          </div>
+
+          {/* Date */}
+          <div className="flex items-center gap-2 text-white/70 text-sm mb-4">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            {date}
+          </div>
+
+          {/* Price */}
+          <div className="text-white/60 text-sm">
+            From <span className="text-qatar-gold font-bold text-xl">{price}</span> <span className="text-white/60">QAR</span>
           </div>
         </div>
       </Card>
@@ -457,7 +479,8 @@ function EventCard({ index }: { index: number }) {
   );
 }
 
-function QuickAccessCard({
+// Colorful card for Explore the Games section
+function ColorfulCard({
   href,
   icon,
   title,
@@ -473,52 +496,92 @@ function QuickAccessCard({
   return (
     <Link
       href={href}
-      className="group relative overflow-hidden p-5 md:p-6 rounded-2xl bg-white dark:bg-gray-700 border border-gray-100 dark:border-gray-600 hover:border-transparent hover:shadow-xl transition-all duration-500 hover:-translate-y-1"
+      className={`group relative overflow-hidden p-6 rounded-2xl bg-gradient-to-br ${gradient} hover:shadow-xl transition-all duration-300 hover:-translate-y-1`}
     >
-      {/* Gradient overlay on hover */}
-      <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+      {/* Icon */}
+      <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-white mb-4">
+        {icon}
+      </div>
 
-      <div className="relative">
-        <div className={`w-14 h-14 bg-gradient-to-br ${gradient} rounded-xl flex items-center justify-center text-white mb-4 group-hover:scale-110 group-hover:shadow-lg transition-all duration-300`}>
-          {icon}
-        </div>
-        <h3 className="font-bold text-gray-900 dark:text-white group-hover:text-white transition-colors text-lg mb-1">
-          {title}
-        </h3>
-        <p className="text-sm text-gray-500 dark:text-gray-400 group-hover:text-white/80 transition-colors">
-          {description}
-        </p>
+      {/* Title */}
+      <h3 className="font-bold text-white text-lg mb-1">{title}</h3>
+
+      {/* Description */}
+      <p className="text-white/80 text-sm mb-4">{description}</p>
+
+      {/* Explore link */}
+      <div className="flex items-center gap-2 text-white font-medium text-sm">
+        Explore
+        <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
       </div>
     </Link>
   );
 }
 
-function TransportOption({
+// Transport card for Eco section
+function TransportCard({
   icon,
   label,
   time,
   eco,
+  color,
 }: {
   icon: string;
   label: string;
   time: string;
   eco: string;
+  color: 'green' | 'yellow';
 }) {
+  const borderColor = color === 'green' ? 'border-green-300' : 'border-yellow-300';
+  const iconBg = color === 'green' ? 'bg-green-100' : 'bg-yellow-100';
+  const badgeBg = color === 'green' ? 'bg-green-500' : 'bg-yellow-500';
+
   return (
-    <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4 hover:bg-white/30 transition-all cursor-pointer group">
-      <div className="flex items-start justify-between mb-2">
-        <span className="text-3xl group-hover:scale-110 transition-transform">{icon}</span>
-        <span className="text-xs font-bold bg-white/30 px-2 py-1 rounded-full text-white">
-          {eco}
-        </span>
+    <div className={`flex items-center gap-4 p-4 bg-white rounded-xl border-2 ${borderColor} hover:shadow-md transition-all`}>
+      <div className={`w-12 h-12 ${iconBg} rounded-xl flex items-center justify-center`}>
+        <span className="text-2xl">{icon}</span>
       </div>
-      <div className="font-semibold text-white">{label}</div>
-      <div className="text-sm text-white/70">{time} away</div>
+      <div className="flex-1">
+        <div className="flex items-center gap-2">
+          <span className="font-semibold text-gray-900">{label}</span>
+          <span className={`px-2 py-0.5 ${badgeBg} text-white text-xs font-bold rounded-full`}>{eco}</span>
+        </div>
+        <span className="text-gray-500 text-sm">{time} away</span>
+      </div>
     </div>
   );
 }
 
-// Icons with consistent styling
+// Stat item for stats section
+function StatItem({
+  icon,
+  number,
+  suffix = '',
+  label,
+  gold = false,
+}: {
+  icon: React.ReactNode;
+  number: string;
+  suffix?: string;
+  label: string;
+  gold?: boolean;
+}) {
+  return (
+    <div className="text-center">
+      <div className="w-16 h-16 mx-auto mb-4 bg-white/10 rounded-full flex items-center justify-center text-qatar-gold">
+        {icon}
+      </div>
+      <div className={`text-4xl md:text-5xl font-bold mb-1 ${gold ? 'text-qatar-gold' : 'text-white'}`}>
+        {number}<span className="text-qatar-gold">{suffix}</span>
+      </div>
+      <div className="text-white/70 font-medium">{label}</div>
+    </div>
+  );
+}
+
+// Icons
 function EventsIcon() {
   return (
     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -552,7 +615,7 @@ function TransportIcon() {
   );
 }
 
-function CultureIcon() {
+function GlobeIcon() {
   return (
     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
@@ -560,7 +623,7 @@ function CultureIcon() {
   );
 }
 
-function EmergencyIcon() {
+function PhoneIcon() {
   return (
     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -568,7 +631,24 @@ function EmergencyIcon() {
   );
 }
 
-function SeatIcon() {
+function BusIcon() {
+  return (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+    </svg>
+  );
+}
+
+function MapPinIcon() {
+  return (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+  );
+}
+
+function LeafIcon() {
   return (
     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
@@ -576,18 +656,34 @@ function SeatIcon() {
   );
 }
 
-function SustainabilityIcon() {
+function CalendarIcon() {
   return (
     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
     </svg>
   );
 }
 
-function ScheduleIcon() {
+function TrophyIcon() {
   return (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+    </svg>
+  );
+}
+
+function BuildingIcon() {
+  return (
+    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+    </svg>
+  );
+}
+
+function UsersIcon() {
+  return (
+    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
     </svg>
   );
 }

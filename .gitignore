@@ -50,3 +50,6 @@ coverage/
 *.log
 *.local
 .claude/
+
+.vercel
+.env*.local

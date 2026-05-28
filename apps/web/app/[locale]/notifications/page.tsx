@@ -58,7 +58,7 @@ export default function NotificationsPage() {
     {
       id: '5',
       type: 'general',
-      title: 'Welcome to Hayyak Asia 2030!',
+      title: 'Welcome to Doha 2030!',
       message: 'Thank you for joining us. Explore events, book tickets, and plan your journey.',
       time: '1 day ago',
       read: true,

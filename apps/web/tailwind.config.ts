@@ -22,6 +22,19 @@ const config: Config = {
           white: '#FFFFFF',
         },
 
+        // Doha 2030 Asian Games Branding Colors
+        doha: {
+          green: '#8B9A46',        // Olive green from cloud logo
+          'green-light': '#A4B55A',
+          tan: '#C9A86C',          // Tan/sand from cloud logo
+          'tan-light': '#E8D4B0',
+          maroon: '#8D1B3D',       // Maroon from cloud logo
+          coral: '#C75B4A',        // Red/coral from cloud logo
+          'coral-light': '#E88A7D',
+          cream: '#F9F6F1',        // Light background
+          red: '#C4321D',          // Sun emblem red
+        },
+
         // Primary colors - Qatar Maroon
         primary: {
           50: '#FDF2F4',
@@ -52,22 +65,7 @@ const config: Config = {
           950: '#191401',
         },
 
-        // Accent - Elegant Burgundy
-        accent: {
-          50: '#FBF5F6',
-          100: '#F7EAED',
-          200: '#EDD5DB',
-          300: '#DFB3BE',
-          400: '#CD8A9A',
-          500: '#B8607A',
-          600: '#9E4A63',
-          700: '#833D52',
-          800: '#6D3545',
-          900: '#5C2F3C',
-          950: '#33171F',
-        },
-
-        // Success - Fresh Green
+        // Success - Soft Green
         success: {
           50: '#ECFDF5',
           100: '#D1FAE5',
@@ -162,11 +160,6 @@ const config: Config = {
         'gradient-gold': 'linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #B8960C 100%)',
         'gradient-hero': 'linear-gradient(135deg, #8D1B3D 0%, #6B1530 40%, #4A0E22 100%)',
         'gradient-card': 'linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%)',
-        'gradient-shine': 'linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.1) 50%, transparent 75%)',
-        // Mesh gradients for modern look
-        'mesh-qatar': 'radial-gradient(at 40% 20%, #8D1B3D 0px, transparent 50%), radial-gradient(at 80% 0%, #D4AF37 0px, transparent 50%), radial-gradient(at 0% 50%, #6B1530 0px, transparent 50%)',
-        // Subtle patterns
-        'pattern-dots': 'radial-gradient(circle, #8D1B3D 1px, transparent 1px)',
       },
 
       animation: {
@@ -179,12 +172,7 @@ const config: Config = {
         'slide-in-left': 'slideInLeft 0.4s ease-out',
         'scale-in': 'scaleIn 0.3s ease-out',
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
-        'shimmer': 'shimmer 2s linear infinite',
         'float': 'float 6s ease-in-out infinite',
-        'spin-slow': 'spin 8s linear infinite',
-        'bounce-gentle': 'bounceGentle 2s ease-in-out infinite',
-        'gradient-shift': 'gradientShift 8s ease infinite',
       },
 
       keyframes: {
@@ -220,25 +208,9 @@ const config: Config = {
           '0%': { transform: 'scale(0.9)', opacity: '0' },
           '100%': { transform: 'scale(1)', opacity: '1' },
         },
-        pulseGlow: {
-          '0%, 100%': { boxShadow: '0 0 20px rgba(141, 27, 61, 0.4)' },
-          '50%': { boxShadow: '0 0 40px rgba(141, 27, 61, 0.8)' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
-        },
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
-        },
-        bounceGentle: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-5px)' },
-        },
-        gradientShift: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
         },
       },
 

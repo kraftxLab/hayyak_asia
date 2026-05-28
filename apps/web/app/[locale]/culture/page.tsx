@@ -32,18 +32,18 @@ export default function CulturePage() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Hero Header */}
-      <div className="relative bg-gradient-to-br from-purple-600 via-indigo-600 to-purple-800 text-white py-16 overflow-hidden">
+      {/* Hero Header - Dark slate (not black) with WHITE text */}
+      <div className="relative bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800 text-white py-16 overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-pink-500 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-qatar-maroon/30 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-qatar-gold/20 rounded-full blur-3xl" />
         </div>
         <div className="container mx-auto px-4 relative">
           <div className="flex items-center gap-3 mb-4">
             <span className="text-5xl">🌏</span>
-            <h1 className="text-3xl md:text-4xl font-bold">{t('title')}</h1>
+            <h1 className="text-3xl md:text-4xl font-bold text-white">{t('title')}</h1>
           </div>
-          <p className="text-white/80 text-lg max-w-2xl mb-8">{t('subtitle')}</p>
+          <p className="text-gray-300 text-lg max-w-2xl mb-8">{t('subtitle')}</p>
 
           {/* Search */}
           <div className="max-w-xl">
@@ -53,9 +53,9 @@ export default function CulturePage() {
                 placeholder={t('searchPlaceholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-5 py-4 ps-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/50"
+                className="w-full px-5 py-4 ps-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-qatar-gold/50"
               />
-              <svg className="w-5 h-5 text-white/50 absolute start-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-gray-400 absolute start-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
@@ -72,8 +72,8 @@ export default function CulturePage() {
               onClick={() => setSelectedRegion(region.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-full font-medium transition-all ${
                 selectedRegion === region.id
-                  ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg'
-                  : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-purple-400'
+                  ? 'bg-qatar-maroon text-white shadow-lg'
+                  : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-qatar-maroon'
               }`}
             >
               <span>{region.emoji}</span>
@@ -113,40 +113,40 @@ export default function CulturePage() {
           </Card>
         )}
 
-        {/* Cultural Facts */}
+        {/* Cultural Facts - Dark gray cards with WHITE text */}
         <section className="mt-16">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
             🌟 {t('didYouKnow')}
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <Card className="bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 border-purple-200 dark:border-purple-800">
+            <Card className="bg-gradient-to-br from-slate-600 to-slate-700 border-slate-500">
               <CardBody>
                 <div className="text-center">
                   <span className="text-4xl mb-3 block">🏆</span>
-                  <h3 className="font-bold text-gray-900 dark:text-white mb-2">46 Countries</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <h3 className="font-bold text-white mb-2">46 Countries</h3>
+                  <p className="text-sm text-gray-300">
                     {t('countriesCompeting')}
                   </p>
                 </div>
               </CardBody>
             </Card>
-            <Card className="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border-amber-200 dark:border-amber-800">
+            <Card className="bg-gradient-to-br from-slate-600 to-slate-700 border-slate-500">
               <CardBody>
                 <div className="text-center">
                   <span className="text-4xl mb-3 block">🗣️</span>
-                  <h3 className="font-bold text-gray-900 dark:text-white mb-2">2,300+ Languages</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <h3 className="font-bold text-white mb-2">2,300+ Languages</h3>
+                  <p className="text-sm text-gray-300">
                     {t('languages')}
                   </p>
                 </div>
               </CardBody>
             </Card>
-            <Card className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border-green-200 dark:border-green-800">
+            <Card className="bg-gradient-to-br from-slate-600 to-slate-700 border-slate-500">
               <CardBody>
                 <div className="text-center">
                   <span className="text-4xl mb-3 block">🍜</span>
-                  <h3 className="font-bold text-gray-900 dark:text-white mb-2">Culinary Paradise</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <h3 className="font-bold text-white mb-2">Culinary Paradise</h3>
+                  <p className="text-sm text-gray-300">
                     {t('culinaryParadise')}
                   </p>
                 </div>
@@ -163,20 +163,20 @@ function CountryCard({ country, t }: { country: Country; t: any }) {
   return (
     <Link href={`/culture/${country.id}`}>
       <Card className="h-full overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
-        {/* Flag Area */}
-        <div className="relative aspect-square bg-gradient-to-br from-purple-100 via-indigo-100 to-purple-200 dark:from-purple-900/50 dark:via-indigo-900/50 dark:to-purple-800/50 flex items-center justify-center overflow-hidden">
+        {/* Flag Area - Dark slate background with WHITE text */}
+        <div className="relative aspect-square bg-gradient-to-br from-slate-500 via-slate-600 to-slate-700 flex items-center justify-center overflow-hidden">
           <span className="text-8xl group-hover:scale-110 transition-transform duration-300">
             {country.flag}
           </span>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
           <div className="absolute bottom-3 left-3 right-3">
-            <p className="text-white font-medium text-sm opacity-80">{country.nativeName}</p>
+            <p className="text-white font-medium text-sm">{country.nativeName}</p>
           </div>
         </div>
 
         {/* Content */}
         <CardBody>
-          <h3 className="font-bold text-lg text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors mb-1">
+          <h3 className="font-bold text-lg text-gray-900 dark:text-white group-hover:text-qatar-maroon dark:group-hover:text-qatar-gold transition-colors mb-1">
             {country.name}
           </h3>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
@@ -188,7 +188,7 @@ function CountryCard({ country, t }: { country: Country; t: any }) {
             {country.highlights.slice(0, 3).map((highlight, i) => (
               <span
                 key={i}
-                className="text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-2 py-1 rounded-full"
+                className="text-xs bg-qatar-maroon/10 dark:bg-qatar-gold/10 text-qatar-maroon dark:text-qatar-gold px-2 py-1 rounded-full"
               >
                 {highlight}
               </span>
@@ -200,7 +200,7 @@ function CountryCard({ country, t }: { country: Country; t: any }) {
             <span className="text-sm text-gray-500 dark:text-gray-400">
               🏅 {country.athletes.length} {t('country.athletes').toLowerCase()}
             </span>
-            <span className="text-purple-600 dark:text-purple-400 font-medium text-sm group-hover:translate-x-1 transition-transform">
+            <span className="text-qatar-maroon dark:text-qatar-gold font-medium text-sm group-hover:translate-x-1 transition-transform">
               {t('country.highlights')} →
             </span>
           </div>

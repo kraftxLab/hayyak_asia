@@ -41,7 +41,7 @@ export const EmergencyButton = forwardRef<HTMLButtonElement, EmergencyButtonProp
           // Size based on compact mode
           compact
             ? 'min-h-touch min-w-touch p-3 text-sm'
-            : 'min-h-[60px] px-8 py-4 text-lg',
+            : 'min-h-[44px] px-5 py-2.5 text-sm',
           className
         )}
         onClick={onClick}
@@ -69,7 +69,7 @@ export const EmergencyButton = forwardRef<HTMLButtonElement, EmergencyButtonProp
         <span className="relative flex items-center gap-2">
           {/* Emergency icon */}
           <svg
-            className={clsx('shrink-0 drop-shadow-md', compact ? 'w-6 h-6' : 'w-7 h-7')}
+            className={clsx('shrink-0 drop-shadow-md', compact ? 'w-5 h-5' : 'w-5 h-5')}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -94,14 +94,14 @@ export const EmergencyButton = forwardRef<HTMLButtonElement, EmergencyButtonProp
           className={clsx(
             'absolute rounded-full bg-white',
             'animate-ping',
-            compact ? '-top-0.5 -end-0.5 w-3 h-3' : '-top-1 -end-1 w-4 h-4'
+            compact ? '-top-0.5 -end-0.5 w-2 h-2' : '-top-0.5 -end-0.5 w-2.5 h-2.5'
           )}
           aria-hidden="true"
         />
         <span
           className={clsx(
             'absolute rounded-full bg-white shadow-lg',
-            compact ? '-top-0.5 -end-0.5 w-3 h-3' : '-top-1 -end-1 w-4 h-4'
+            compact ? '-top-0.5 -end-0.5 w-2 h-2' : '-top-0.5 -end-0.5 w-2.5 h-2.5'
           )}
           aria-hidden="true"
         />

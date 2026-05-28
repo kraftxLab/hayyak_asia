@@ -12,11 +12,11 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'cdn.hayyak2030.qa',
+        hostname: 'cdn.doha2030.qa',
       },
       {
         protocol: 'https',
-        hostname: 'images.hayyak2030.qa',
+        hostname: 'images.doha2030.qa',
       },
     ],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days

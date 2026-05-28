@@ -48,11 +48,11 @@ export default function CountryDetailPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-purple-600 via-indigo-600 to-purple-800 text-white overflow-hidden">
+      {/* Hero Section - Dark slate (not black) */}
+      <div className="relative bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-pink-500 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-qatar-maroon/30 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-qatar-gold/20 rounded-full blur-3xl" />
         </div>
 
         <div className="container mx-auto px-4 py-12 relative">
@@ -66,8 +66,8 @@ export default function CountryDetailPage() {
           </nav>
 
           <div className="flex flex-col lg:flex-row items-start gap-8">
-            {/* Flag */}
-            <div className="w-40 h-40 bg-white/10 backdrop-blur-sm rounded-3xl flex items-center justify-center flex-shrink-0 shadow-2xl">
+            {/* Flag - Dark slate background */}
+            <div className="w-40 h-40 bg-slate-500/50 backdrop-blur-sm rounded-3xl flex items-center justify-center flex-shrink-0 shadow-2xl">
               <span className="text-9xl">{country.flag}</span>
             </div>
 
@@ -82,7 +82,7 @@ export default function CountryDetailPage() {
                 {country.description}
               </p>
 
-              {/* Quick Stats */}
+              {/* Quick Stats - Dark gray cards */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
                   <div className="text-white/60 text-sm mb-1">🏛️ Capital</div>
@@ -110,7 +110,7 @@ export default function CountryDetailPage() {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Highlights */}
+            {/* Highlights - Qatar maroon instead of purple */}
             <Card>
               <CardBody>
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
@@ -120,7 +120,7 @@ export default function CountryDetailPage() {
                   {country.highlights.map((highlight, i) => (
                     <span
                       key={i}
-                      className="px-4 py-2 bg-gradient-to-r from-purple-100 to-indigo-100 dark:from-purple-900/30 dark:to-indigo-900/30 text-purple-700 dark:text-purple-300 rounded-xl font-medium"
+                      className="px-4 py-2 bg-gradient-to-r from-qatar-maroon/10 to-qatar-maroon/5 dark:from-qatar-maroon/20 dark:to-qatar-maroon/10 text-qatar-maroon dark:text-qatar-gold rounded-xl font-medium"
                     >
                       {highlight}
                     </span>
@@ -227,8 +227,8 @@ export default function CountryDetailPage() {
                 </CardBody>
               </Card>
 
-              {/* Fun Facts */}
-              <Card className="bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 border-purple-200 dark:border-purple-800">
+              {/* Fun Facts - Gray instead of purple */}
+              <Card className="bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-800 dark:to-gray-900 border-gray-200 dark:border-gray-700">
                 <CardBody>
                   <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">
                     💡 {t('country.funFacts')}
@@ -236,7 +236,7 @@ export default function CountryDetailPage() {
                   <ul className="space-y-3">
                     {country.facts.map((fact, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
-                        <span className="text-purple-500 mt-1">•</span>
+                        <span className="text-qatar-maroon dark:text-qatar-gold mt-1">•</span>
                         {fact}
                       </li>
                     ))}
@@ -264,7 +264,7 @@ export default function CountryDetailPage() {
           </div>
         </div>
 
-        {/* Other Countries */}
+        {/* Other Countries - Gray instead of purple */}
         <div className="mt-12">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
             {t('exploreMore')}
@@ -276,7 +276,7 @@ export default function CountryDetailPage() {
               .map((otherCountry) => (
                 <Link key={otherCountry.id} href={`/culture/${otherCountry.id}`}>
                   <Card className="hover:shadow-lg transition-all hover:-translate-y-1">
-                    <div className="aspect-video bg-gradient-to-br from-purple-100 to-indigo-100 dark:from-purple-900/30 dark:to-indigo-900/30 flex items-center justify-center">
+                    <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 flex items-center justify-center">
                       <span className="text-5xl">{otherCountry.flag}</span>
                     </div>
                     <CardBody>

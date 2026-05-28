@@ -42,10 +42,10 @@ export async function generateMetadata({
 
   return {
     title: {
-      default: metadata.title || 'Hayyak Asia 2030',
-      template: '%s | Hayyak Asia 2030',
+      default: metadata.title || 'Doha 2030 - 21st Asian Games',
+      template: '%s | Doha 2030',
     },
-    description: metadata.description || 'Your guide to the 2030 Asian Games in Qatar',
+    description: metadata.description || 'Your guide to Doha 2030, the 21st Asian Games in Qatar',
     keywords: [
       'Asian Games',
       '2030',
@@ -54,18 +54,19 @@ export async function generateMetadata({
       'Sports',
       'Events',
       'Tickets',
+      '21st Asian Games',
     ],
-    authors: [{ name: 'Hayyak Asia 2030 Team' }],
+    authors: [{ name: 'Doha 2030 Team' }],
     openGraph: {
-      title: metadata.title || 'Hayyak Asia 2030',
+      title: metadata.title || 'Doha 2030 - 21st Asian Games',
       description: metadata.description,
       type: 'website',
       locale: locale,
-      siteName: 'Hayyak Asia 2030',
+      siteName: 'Doha 2030',
     },
     twitter: {
       card: 'summary_large_image',
-      title: metadata.title || 'Hayyak Asia 2030',
+      title: metadata.title || 'Doha 2030 - 21st Asian Games',
       description: metadata.description,
     },
     manifest: '/manifest.json',

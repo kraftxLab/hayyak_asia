@@ -176,7 +176,7 @@ export default function TicketsPage() {
         </div>
       )}
 
-      {/* Header */}
+      {/* Header - Qatar Maroon */}
       <div className="bg-gradient-to-r from-qatar-maroon to-qatar-maroon-dark text-white py-12">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
@@ -211,7 +211,7 @@ export default function TicketsPage() {
               {tickets.map((ticket) => (
                 <Card key={ticket.id} className="overflow-hidden">
                   <div className="flex flex-col md:flex-row">
-                    {/* Left - Event Icon */}
+                    {/* Left - Event Icon - Qatar Maroon */}
                     <div className="bg-gradient-to-br from-qatar-maroon to-qatar-maroon-dark p-6 flex items-center justify-center md:w-32">
                       <span className="text-5xl">{ticket.sport}</span>
                     </div>
